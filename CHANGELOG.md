@@ -6,6 +6,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## Unreleased
 
+## v4.0.0 - 2026-12-01
+
+- Promoted the v4.0.0-beta contracts, fixtures and conformance cases to stable.
+- Added PPG pulse detection, delineation and envelopes, Hjorth artifact detection, and respiratory cycle amplitude and envelope estimation.
+- Added the Hjorth, windowing, peak selection, NaN handling and spectral analysis tools introduced during the beta series.
+- Updated the public method names to `ppg.pulsedet`, `tools.nanfilter`, `tools.nanfiltfilt`, `tools.lpdfilter` and `tools.snaptopeak`. MATLAB and Python report native sample indices for `tools.snaptopeak`.
+
 ## v4.0.0-beta - 2026-11-20
 
 - Added the `resp.tidalvolume` contract for cycle amplitude and respiratory envelopes.
