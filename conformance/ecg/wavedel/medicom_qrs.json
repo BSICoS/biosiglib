@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.medicom_qrs",
+  "specification_id": "ecg.wavedel",
+  "description": "Delineate the supplied WaveDet QRS marks on the full recording, including marks on R prime.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.ecg_respiration",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 256
+    },
+    {
+      "id": "beat_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "qrs_times"
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "r_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "r_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "qrs_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_onset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "p_wave_onset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "p_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_prime_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "p_prime_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_offset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "p_wave_offset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_onset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "qrs_onset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "q_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "q_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "s_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "s_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "r_prime_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "r_prime_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_offset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "qrs_offset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_onset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "t_wave_onset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "t_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_prime_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "t_prime_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_offset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "t_wave_offset_times",
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The single-lead WaveDet MATLAB reference delineated its 137 QRS marks on the full ECG using centered FIR convolution at each scale.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

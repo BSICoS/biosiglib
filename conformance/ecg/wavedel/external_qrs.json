@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.external_qrs",
+  "specification_id": "ecg.wavedel",
+  "description": "Pass the detector's principal marks directly to the delineator and retain the other fiducials of QS beats.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 128
+    },
+    {
+      "id": "beat_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "qrs_times"
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "r_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "r_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "qrs_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_onset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "p_wave_onset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "p_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_prime_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "p_prime_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_offset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "p_wave_offset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_onset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "qrs_onset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "q_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "q_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "s_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "s_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "r_prime_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "r_prime_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_offset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "qrs_offset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_onset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "t_wave_onset_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "t_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_prime_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "t_prime_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_offset_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "t_wave_offset_times",
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The supplied single-lead WaveDet MATLAB reference delineated its QRS marks on the same excerpt. Default refinement retained all three marks.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

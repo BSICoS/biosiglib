@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.omitted_marks",
+  "specification_id": "ecg.wavedel",
+  "description": "Calling the delineator without a beat list must fail, even on a recording with detectable beats.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.ecg_respiration",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 256
+    }
+  ],
+  "parameters": {},
+  "oracle": {
+    "type": "analytical",
+    "description": "The delineator requires detection times as a separate input."
+  },
+  "expected_error": {
+    "category": "invalid_value",
+    "description": "The required beat_times input is missing."
+  }
+}

@@ -29,6 +29,33 @@
     "upslope_max_positions": "Selected maximum-upslope position for each processed beat.",
     "downslope_min_positions": "Selected minimum-downslope position for each processed beat."
   },
+  "ecg.wavedel": {
+    "ecg": "Uniformly sampled, finite single-lead ECG.",
+    "sampling_frequency": "Sampling frequency of the ECG in hertz.",
+    "beat_times": "Required beat marks in seconds from the first ECG sample, supplied by WaveDet or another detector. A NaN separates groups of neighboring beats.",
+    "refine_qrs": "Realign external marks to the main QRS wavelet deflection when a suitable crossing is found.",
+    "r_wave_times": "Time of the morphological R. A QS complex can retain a valid QRS mark with a missing R.",
+    "qrs_times": "QRS reference time actually used for each beat, including any external-mark refinement.",
+    "p_wave_onset_times": "Onset of the P wave.",
+    "p_wave_times": "Peak of the P wave.",
+    "p_prime_wave_times": "Second peak of a biphasic P wave when identified.",
+    "p_wave_offset_times": "End of the P wave.",
+    "qrs_onset_times": "Onset of the QRS complex.",
+    "q_wave_times": "Time of the Q deflection.",
+    "s_wave_times": "Time of the S deflection.",
+    "r_prime_wave_times": "Time of the second positive QRS deflection, R prime.",
+    "qrs_offset_times": "End of the QRS complex.",
+    "t_wave_onset_times": "Onset of the T wave.",
+    "t_wave_times": "Peak of the T wave.",
+    "t_prime_wave_times": "Second peak of a biphasic T wave when identified.",
+    "t_wave_offset_times": "End of the T wave."
+  },
+  "ecg.wavedet": {
+    "ecg": "Uniformly sampled, finite single-lead ECG.",
+    "sampling_frequency": "Sampling frequency of the ECG in hertz.",
+    "r_wave_times": "Morphological R-wave time for each detected beat, with NaN for an unidentified R.",
+    "qrs_times": "Time of the principal QRS deflection for each detected beat. Pass these marks to the delineator."
+  },
   "hrv.fdmetrics": {
     "pxx": "Power spectral density used by the conventional LF/HF mode.",
     "related_pxx": "Spectrum of the HRV component linearly related to respiration.",

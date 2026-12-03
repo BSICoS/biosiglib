@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../schemas/algorithm-spec.schema.json",
+  "metadata": {
+    "id": "ecg.wavedel",
+    "module": "ecg"
+  },
+  "informative": {
+    "title": "Wavedel ECG wave delineation",
+    "summary": "Locates P, QRS and T wave peaks and boundaries for supplied beat times.",
+    "keywords": [
+      "ECG",
+      "wave delineation",
+      "wavelet transform"
+    ]
+  },
+  "provenance": {
+    "references": [
+      {
+        "id": "martinez_wavelet_ecg_2004",
+        "relation": "original_method",
+        "note": "Section II-D, steps 2 to 4, describes QRS morphology and T and P delineation. The external-mark refinement and missing-mark rules define how the delineator accepts other detectors' beat lists."
+      }
+    ]
+  },
+  "normative": {
+    "inputs": [
+      {
+        "id": "ecg",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "a.u.",
+        "allow_nan": false,
+        "allow_inf": false,
+        "constraints": {
+          "minimum_length": 1
+        }
+      },
+      {
+        "id": "sampling_frequency",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "Hz",
+        "allow_nan": false,
+        "allow_inf": false,
+        "constraints": {
+          "exclusive_minimum": 0
+        }
+      },
+      {
+        "id": "beat_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s",
+        "allow_nan": true,
+        "allow_inf": false
+      }
+    ],
+    "parameters": [
+      {
+        "id": "refine_qrs",
+        "data_type": "boolean",
+        "default": true
+      }
+    ],
+    "outputs": [
+      {
+        "id": "r_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "p_wave_onset_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "p_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "p_prime_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "p_wave_offset_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_onset_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "q_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "s_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "r_prime_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_offset_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "t_wave_onset_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "t_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "t_prime_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "t_wave_offset_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      }
+    ],
+    "definitions": [
+      {
+        "target": "beat_selection",
+        "text": "Require beat_times from ecg.wavedet or another detector. Delineate only those marks, retaining one position per supplied mark in every output. Calling without beat_times is an error. An explicitly empty vector requests zero beats."
+      },
+      {
+        "target": "wavelet_reuse",
+        "text": "Accept optional wavelet data retained by ecg.wavedet for this same ECG, sampling frequency and analysis excerpts. Reuse the coefficients for delineation and any requested external-mark refinement. With or without these data the same inputs must give identical fiducial times. A missing beat mark changes beat context only."
+      },
+      {
+        "target": "external_times",
+        "text": "External marks may come from any detector. Require every finite time to fall in [0, (N-1)/fs] before rounding. Convert to the nearest sample with positive half ties upward. The finite input marks must be strictly increasing on the sample grid, including across missing positions. Reject infinities, out-of-range marks, reversals and duplicate input samples. Report all fiducial times on the original ECG grid in seconds from its first sample."
+      },
+      {
+        "target": "refine_qrs",
+        "text": "For external marks, search 120 ms on either side at scale 3 for the strongest modulus maximum and the strongest opposite-sign maximum within 125 ms of it. Follow the same-sign maxima at scales 2 and 1 within 25 ms on either side, retaining the current position if no maximum of that sign is found at a finer scale. If the slopes remain ordered, take the first scale-1 zero crossing within 125 ms after the earlier slope and choose its sample closest to zero (earlier on a tie). If refinement fails, or refine_qrs is false, keep the input sample. qrs_times contains the mark actually used. Distinct input marks that refine to the same sample within a run retain separate output positions with the same fiducials."
+      },
+      {
+        "target": "missing_beat_times",
+        "text": "Each NaN in beat_times splits the sequence. Delineate each maximal run of finite marks as if it were the entire supplied beat list on the same full ECG. Restart beat history and the first/last-beat rules for each run. RR estimates, search windows and thresholds that depend on neighboring beats must not use a mark across the break. Retain each missing position as NaN in every output. Wavelet support and time origin are those of the continuous recording."
+      },
+      {
+        "target": "qrs_morphology",
+        "text": "Use the same five aligned wavelet scales as ecg.wavedet. Examine the main signed slope pair around the QRS mark on scale 2, starting within 100 ms on either side. Track preceding and following deflections and their zero crossings to identify Q, R, S and R prime in their morphological order. Locate QRS onset and offset from the flanking scale-2 slopes of the first and last identified deflections. A finite QRS mark remains available when the R wave is absent."
+      },
+      {
+        "target": "t_wave",
+        "text": "Search after the QRS mark plus 100 ms, S plus 50 ms when available, and QRS offset when available, taking the latest limit. Initialize the RR estimate from the first two marks of the analysis excerpt. For a one-mark excerpt use the last available RR in the same run, or 1 s for an isolated mark. Replace an initial RR outside 0.5 to 1.5 s with 0.5 s. Update the estimate with 80% of its previous value and 20% of the preceding RR only when that RR is strictly between 0.5 and 1.5 times the estimate. Use a nominal upper limit of 0.6 times the estimate after the QRS, or 0.6 s for an estimate of at most 1 s and a next RR within those bounds. If there is a next beat, leave a margin of min(0.4*next_RR, 0.240 s) before its QRS. For the last of multiple beats, also cap the window at the preceding RR minus 240 ms after the QRS."
+      },
+      {
+        "target": "t_wave_fiducials",
+        "text": "Require a search window spanning at least 100 ms. At scale 4, then scale 5 if needed, require a wavelet extremum greater in magnitude than 0.25 times the wavelet RMS from this QRS to the next in the excerpt, or to the end of the usable wavelet excerpt for the last beat. Locate the primary peak and any second peak of a biphasic T by wavelet zero crossings. Find onset and offset from the flanking slopes."
+      },
+      {
+        "target": "p_wave",
+        "text": "Search from 340 to 50 ms before QRS onset, using 50 ms before the QRS mark as an onset estimate if needed. From the third beat of a run, keep the window after the preceding T offset, T peak, QRS offset or QRS mark, in that order of availability. Require a search window spanning more than 100 ms. Start at scale 4 and try scale 5 if needed. Require opposite-signed extrema separated by less than 110 ms and both greater in magnitude than 0.02 times the local wavelet amplitude reference. This reference is the preceding RR's wavelet RMS when available. A first beat without a preceding interval uses the absolute mean from the start of the usable wavelet excerpt to the mark. Locate the P peak and any second peak of a biphasic P at wavelet zero crossings and find the boundaries from the flanking slopes."
+      }
+    ],
+    "behavior": {
+      "nan_handling": "Require finite ECG samples. A missing external mark gives NaN in every output at that position. For a finite QRS mark, each unidentifiable wave or boundary is NaN and other available fiducials remain.",
+      "empty_input": "Reject an empty ECG. An empty beat_times vector yields empty vectors for every output. All-missing external marks yield equally long all-NaN vectors.",
+      "input_orientation": "Accept row or column vectors for ECG and external marks. Return one vector per fiducial in beat order, as MATLAB column vectors or Python one-dimensional arrays.",
+      "insufficient_data": "Use the same ECG support requirement as ecg.wavedet. For an external mark too close to the recording edge for complete wavelet context, retain the QRS mark used and return NaN for the other fiducials. A single finite mark can be delineated using the first- and last-beat rules."
+    }
+  }
+}

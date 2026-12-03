@@ -1,0 +1,105 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.empty_marks",
+  "specification_id": "ecg.wavedel",
+  "description": "An explicitly empty list requests zero beats on an ECG with detectable beats.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 128
+    },
+    {
+      "id": "beat_times",
+      "value": []
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "r_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_onset_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_prime_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_offset_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_onset_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "q_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "s_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "r_prime_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_offset_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_onset_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_prime_wave_times",
+      "value": [],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_offset_times",
+      "value": [],
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "analytical",
+    "description": "Each output contains one value per supplied mark, so zero input marks give zero output entries."
+  }
+}

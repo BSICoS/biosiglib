@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../schemas/algorithm-spec.schema.json",
+  "metadata": {
+    "id": "ecg.wavedet",
+    "module": "ecg"
+  },
+  "informative": {
+    "title": "Wavedet ECG beat detection",
+    "summary": "Detects QRS complexes and reports both the morphological R wave and the principal QRS mark for each detected beat.",
+    "keywords": [
+      "ECG",
+      "QRS detection",
+      "wavelet transform"
+    ]
+  },
+  "provenance": {
+    "references": [
+      {
+        "id": "martinez_wavelet_ecg_2004",
+        "relation": "original_method",
+        "note": "Section II-D, steps 1 and 2, describes QRS detection and identification of its component waves. This interface reports the detection fiducial and the morphological R separately."
+      }
+    ]
+  },
+  "normative": {
+    "inputs": [
+      {
+        "id": "ecg",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "a.u.",
+        "allow_nan": false,
+        "allow_inf": false,
+        "constraints": {
+          "minimum_length": 1
+        }
+      },
+      {
+        "id": "sampling_frequency",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "Hz",
+        "allow_nan": false,
+        "allow_inf": false,
+        "constraints": {
+          "exclusive_minimum": 0
+        }
+      }
+    ],
+    "parameters": [],
+    "outputs": [
+      {
+        "id": "r_wave_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_times",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "s"
+      }
+    ],
+    "definitions": [
+      {
+        "target": "time_grid",
+        "text": "Use a uniformly sampled single lead. Times are seconds relative to the first ECG sample. For zero-based sample k, return k/fs. All reported times are on the input sample grid."
+      },
+      {
+        "target": "wavelet_scales",
+        "text": "Use five time-aligned, undecimated quadratic-spline wavelet detail signals at scales 2^1 through 2^5. Use the sampling-rate-adapted spline bank at 128, 200, 250, 360, 500 and 1000 Hz, and the WaveDet bank designed for the recording's sampling frequency for other rates such as 256 Hz. Compensate for the filter delays before locating any fiducial. In the designed bank, D is the sum of the two linear-phase FIR stage delays at each scale. Assign causal output k+D to ECG sample k and set the first and last D coefficients of each excerpt to zero."
+      },
+      {
+        "target": "wavelet_reuse",
+        "text": "Allow callers to retain the wavelet coefficients already computed during detection for use by ecg.wavedel on the same ECG and sampling frequency. Keep each excerpt's alignment and filter context. The reusable data have an implementation-specific representation and are optional alongside the two timing outputs."
+      },
+      {
+        "target": "detection",
+        "text": "In each analysis excerpt, set each scale threshold to half its root mean square and double the scale-4 threshold. Starting with scale-4 modulus maxima, follow same-sign maxima down to scale 1 in a 25 ms neighborhood on either side. Use the scale-3 amplitudes and relative timing to reject weak, isolated or redundant maxima lines. Pair opposite slopes close enough to describe one QRS complex. Locate the first scale-1 zero crossing after the earlier slope, within 125 ms. Use the sample closest to zero at the crossing, taking the earlier sample on a tie."
+      },
+      {
+        "target": "beat_selection",
+        "text": "Resolve candidates inside the 275 ms refractory period by wavelet amplitude. Search unusually long RR intervals and eligible gaps at the recording edges again with reduced thresholds. Use overlapping analysis excerpts of nominal duration 262.144 s with wavelet context and local thresholds. Retain each beat once and in temporal order. For the edge check in an excerpt with L usable wavelet samples and a zero-based candidate location k, drop the first candidate if k+1 <= 0.20*fs and the last if L-1-k < 0.45*fs."
+      },
+      {
+        "target": "r_wave_times",
+        "text": "Identify the QRS deflections by their slopes and polarities using the QRS morphology stage of ecg.wavedel. Report the first identified positive R deflection for each accepted beat. Keep that beat in the output with NaN if R is absent or unidentifiable, including a QS complex."
+      },
+      {
+        "target": "qrs_times",
+        "text": "Report the wavelet fiducial of the principal QRS deflection for every accepted beat. It may fall on R, a negative deflection or R prime. Keep the two outputs in the same beat order. qrs_times is the preferred input to ecg.wavedel."
+      }
+    ],
+    "behavior": {
+      "nan_handling": "The ECG must be finite. A missing morphological R gives NaN only in r_wave_times for that beat.",
+      "empty_input": "Reject an empty ECG. If no QRS is detected, both outputs are empty vectors.",
+      "input_orientation": "Accept either orientation of a single-lead vector. MATLAB returns column vectors and Python returns one-dimensional arrays.",
+      "insufficient_data": "The supported ECG must be long enough to evaluate the five-scale wavelet bank. On a supported record, exclude edge candidates lacking the required context and return empty vectors when no candidate remains."
+    }
+  }
+}

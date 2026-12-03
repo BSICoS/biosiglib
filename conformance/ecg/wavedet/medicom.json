@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedet.medicom",
+  "specification_id": "ecg.wavedet",
+  "description": "Detect all beats in the recorded lead, including three principal marks on R prime.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.ecg_respiration",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 256
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "r_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "r_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "qrs_times",
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The single-lead WaveDet MATLAB reference used centered FIR convolution at each scale. Its detection and delineation stages agreed on the R and principal QRS times.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

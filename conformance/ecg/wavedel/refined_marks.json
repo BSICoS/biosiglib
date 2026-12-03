@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.refined_marks",
+  "specification_id": "ecg.wavedel",
+  "description": "Realign two distinct input samples to one QS, keep both rows, and retain the undelineated recording-edge marks.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 128
+    },
+    {
+      "id": "beat_times",
+      "value": [
+        0,
+        1.3671875,
+        1.3984375,
+        2.9921875
+      ]
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "qrs_times",
+      "value": [
+        0,
+        1.3828125,
+        1.3828125,
+        2.9921875
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "r_wave_times",
+      "value": [
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_onset_times",
+      "value": [
+        "NaN",
+        1.328125,
+        1.328125,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "s_wave_times",
+      "value": [
+        "NaN",
+        1.3828125,
+        1.3828125,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_offset_times",
+      "value": [
+        "NaN",
+        1.3984375,
+        1.3984375,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_times",
+      "value": [
+        "NaN",
+        1.5703125,
+        1.5703125,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The supplied single-lead WaveDet MATLAB reference delineated both sides of the second QS at default refinement and retained both boundary marks.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

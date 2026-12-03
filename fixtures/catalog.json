@@ -2,6 +2,217 @@
   "$schema": "../schemas/fixture-catalog.schema.json",
   "fixtures": [
     {
+      "id": "ecg.medicom_mtd.wavedet_fiducials",
+      "module": "ecg",
+      "data_kind": "annotations",
+      "source": {
+        "type": "derived",
+        "description": "WaveDet fiducial times on the Medicom MTD ECG using automatic beats, external Pan-Tompkins marks and a missing external mark.",
+        "parent_fixture_ids": [
+          "ecg.medicom_mtd.ecg_respiration",
+          "ecg.medicom_mtd.r_wave_timing"
+        ],
+        "reference_ids": [
+          "martinez_wavelet_ecg_2004"
+        ]
+      },
+      "files": [
+        {
+          "role": "fiducial_table",
+          "path": "fixtures/data/ecg/medicom_mtd_wavedet_fiducials.csv",
+          "format": "csv"
+        },
+        {
+          "role": "missing_mark_table",
+          "path": "fixtures/data/ecg/medicom_mtd_wavedel_missing_mark.csv",
+          "format": "csv"
+        },
+        {
+          "role": "pantompkins_table",
+          "path": "fixtures/data/ecg/medicom_mtd_wavedel_pantompkins.csv",
+          "format": "csv"
+        }
+      ],
+      "sampling_frequency_hz": 256,
+      "channels": [
+        {
+          "id": "beat_times",
+          "unit": "s"
+        },
+        {
+          "id": "r_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "qrs_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_wave_onset_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_prime_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_wave_offset_times",
+          "unit": "s"
+        },
+        {
+          "id": "qrs_onset_times",
+          "unit": "s"
+        },
+        {
+          "id": "q_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "s_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "r_prime_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "qrs_offset_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_wave_onset_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_prime_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_wave_offset_times",
+          "unit": "s"
+        }
+      ],
+      "processing": [
+        "The single-lead WaveDet MATLAB reference processed the 256 Hz ECG using centered convolution with the two FIR stages at each scale. Sample positions were converted to seconds from the first ECG sample.",
+        "The fiducial table contains WaveDet detections and their delineation using the detected QRS marks. The Pan-Tompkins table uses the parent R-wave times as external marks with default refinement.",
+        "For the missing-mark table, the first mark and the third and fourth marks were delineated as separate lists on the same full ECG. The missing input positions were restored in all output columns."
+      ],
+      "notes": [
+        "These are software-generated regression values. The recording has no manual fiducial annotations."
+      ]
+    },
+    {
+      "id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "module": "ecg",
+      "data_kind": "table",
+      "source": {
+        "type": "derived",
+        "description": "Short polarity-reversed excerpt of the Medicom MTD ECG with QS morphology and WaveDet fiducials.",
+        "parent_fixture_ids": [
+          "ecg.medicom_mtd.ecg_respiration"
+        ],
+        "reference_ids": [
+          "martinez_wavelet_ecg_2004"
+        ]
+      },
+      "files": [
+        {
+          "role": "signal_table",
+          "path": "fixtures/data/ecg/medicom_mtd_wavedet_reversed_excerpt.csv",
+          "format": "csv"
+        },
+        {
+          "role": "fiducial_table",
+          "path": "fixtures/data/ecg/medicom_mtd_wavedet_reversed_fiducials.csv",
+          "format": "csv"
+        }
+      ],
+      "sampling_frequency_hz": 128,
+      "duration_seconds": 3,
+      "channels": [
+        {
+          "id": "time",
+          "unit": "s"
+        },
+        {
+          "id": "ecg",
+          "unit": "a.u."
+        },
+        {
+          "id": "r_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "qrs_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_wave_onset_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_prime_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "p_wave_offset_times",
+          "unit": "s"
+        },
+        {
+          "id": "qrs_onset_times",
+          "unit": "s"
+        },
+        {
+          "id": "q_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "s_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "r_prime_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "qrs_offset_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_wave_onset_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_prime_wave_times",
+          "unit": "s"
+        },
+        {
+          "id": "t_wave_offset_times",
+          "unit": "s"
+        }
+      ],
+      "processing": [
+        "Take the parent recording from 74 s inclusive to 77 s exclusive. Keep every second sample beginning at 74 s, reverse the polarity and set the first sample time to zero.",
+        "Run the single-lead WaveDet MATLAB reference on this excerpt at 128 Hz. All expected times are relative to the excerpt. The first two QRS marks fall on S with no identified R."
+      ]
+    },
+    {
       "id": "ecg.medicom_mtd.r_wave_timing",
       "module": "ecg",
       "data_kind": "table",

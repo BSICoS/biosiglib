@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedet.reversed_qs",
+  "specification_id": "ecg.wavedet",
+  "description": "Keep a QRS mark and a missing R for each of the two QS beats in the reversed excerpt.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 128
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "r_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "r_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "fiducial_table",
+      "column": "qrs_times",
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The supplied single-lead WaveDet MATLAB reference produced the expected times. Its automatic path and the separate detection and delineation stages agreed sample for sample.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}
