@@ -37,6 +37,35 @@
       "journal": "IEEE Transactions on Biomedical Engineering"
     },
     {
+      "id": "li_wavelet_ecg_1995",
+      "type": "journal_article",
+      "title": "Detection of ECG characteristic points using wavelet transforms",
+      "authors": [
+        {
+          "type": "person",
+          "family_name": "Li",
+          "given_names": "Cuiwei"
+        },
+        {
+          "type": "person",
+          "family_name": "Zheng",
+          "given_names": "Chongxun"
+        },
+        {
+          "type": "person",
+          "family_name": "Tai",
+          "given_names": "Changfeng"
+        }
+      ],
+      "year": 1995,
+      "journal": "IEEE Transactions on Biomedical Engineering",
+      "volume": "42",
+      "issue": "1",
+      "pages": "21-28",
+      "doi": "10.1109/10.362922",
+      "pmid": "7851927"
+    },
+    {
       "id": "martinez_wavelet_ecg_2004",
       "type": "journal_article",
       "title": "A wavelet-based ECG delineator: evaluation on standard databases",
