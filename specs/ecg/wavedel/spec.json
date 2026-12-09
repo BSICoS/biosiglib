@@ -60,6 +60,11 @@
         "id": "refine_qrs",
         "data_type": "boolean",
         "default": true
+      },
+      {
+        "id": "filter_bank",
+        "data_type": "wavelet_filter_bank",
+        "default": null
       }
     ],
     "outputs": [
@@ -160,8 +165,12 @@
         "text": "Require beat_times from ecg.wavedet or another detector. Delineate only those marks, retaining one position per supplied mark in every output. Calling without beat_times is an error. An explicitly empty vector requests zero beats."
       },
       {
+        "target": "filter_bank",
+        "text": "Use a bank prepared by ecg.wavedetfilters for the ECG sampling frequency, or prepare the same bank internally when omitted. Reject a supplied bank for another sampling frequency. The same bank can be applied to different recordings at that frequency. Preparing it outside the call must give the same fiducial times as internal preparation."
+      },
+      {
         "target": "wavelet_reuse",
-        "text": "Accept optional wavelet data retained by ecg.wavedet for this same ECG, sampling frequency and analysis excerpts. Reuse the coefficients for delineation and any requested external-mark refinement. With or without these data the same inputs must give identical fiducial times. A missing beat mark changes beat context only."
+        "text": "Accept optional wavelet data retained by ecg.wavedet for this same ECG, sampling frequency and analysis excerpts. Reuse the coefficients for delineation and any requested external-mark refinement. With or without these data the same inputs must give identical fiducial times. A missing beat mark changes beat context only. When both a matching bank and same-recording wavelets are supplied, use the retained wavelets."
       },
       {
         "target": "external_times",

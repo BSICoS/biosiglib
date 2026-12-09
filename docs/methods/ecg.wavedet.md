@@ -19,7 +19,9 @@ Use `r_wave_times` when you need the timing of the morphological R. To delineate
 
 The wavelet transform highlights slopes at several time scales. The detector follows paired slopes down to the finest scale and marks the zero crossing associated with the main QRS deflection. It examines the signed deflections within that complex to identify the R wave.
 
-When both detection and delineation are needed, the caller can retain the wavelets from detection and pass them to the delineator.
+For one recording, call the detector with the ECG and its sampling frequency. For a batch of recordings at the same frequency, prepare a filter bank once and supply it to each call. Every recording is filtered separately and yields the same detections as a call with internal preparation. [WaveDet filter bank](ecg.wavedetfilters.md)
+
+When detection and delineation use the same ECG, retain the wavelet coefficients during detection and pass them to the delineator to avoid filtering that recording twice.
 
 ## Interpretation and limitations
 

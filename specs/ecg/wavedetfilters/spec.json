@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../schemas/algorithm-spec.schema.json",
+  "metadata": {
+    "id": "ecg.wavedetfilters",
+    "module": "ecg"
+  },
+  "informative": {
+    "title": "WaveDet filter bank",
+    "summary": "Prepares the five wavelet filters and their sample alignment delays for use across ECG recordings at one sampling frequency.",
+    "keywords": [
+      "ECG",
+      "wavelet transform",
+      "filter bank"
+    ]
+  },
+  "provenance": {
+    "references": [
+      {
+        "id": "martinez_wavelet_ecg_2004",
+        "relation": "original_method",
+        "note": "Sections II-A and II-C describe the quadratic-spline wavelet and adaptation of the equivalent filters to the ECG sampling frequency."
+      }
+    ]
+  },
+  "normative": {
+    "inputs": [
+      {
+        "id": "sampling_frequency",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "Hz",
+        "allow_nan": false,
+        "allow_inf": false,
+        "constraints": {
+          "exclusive_minimum": 0
+        }
+      }
+    ],
+    "parameters": [],
+    "outputs": [
+      {
+        "id": "bank_sampling_frequency",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "Hz"
+      },
+      {
+        "id": "scale_1_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_2_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_3_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_4_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_5_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "alignment_delays",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "samples"
+      }
+    ],
+    "definitions": [
+      {
+        "target": "filter_bank",
+        "text": "Return one reusable bank identified by the requested sampling frequency. The outputs describe its contents independently of their representation in a language. Each vector is the causal FIR impulse response of one scale in increasing lag order, from the finest scale (1) to the coarsest (5). The bank depends only on the sampling frequency and can be passed to ecg.wavedet and ecg.wavedel across different ECG recordings at that frequency."
+      },
+      {
+        "target": "reference_at_250_hz",
+        "text": "At 250 Hz use the low-pass prototype h = [1, 3, 3, 1]/8 and differentiator g = [2, -2]. At scale j, cascade h with tap spacings 1, 2, ..., 2^(j-2), followed by g with tap spacing 2^(j-1). At scale 1 use g alone. The scale lengths are 2, 6, 14, 30 and 62 taps."
+      },
+      {
+        "target": "frequency_adaptation",
+        "text": "Use the WaveDet sampling-rate-adapted spline bank at 128, 200, 250, 360, 500 and 1000 Hz. At other rates use the WaveDet design that fits the five 250 Hz reference magnitude responses in physical frequency using a differentiating FIR and a symmetric magnitude correction. For this bank each equivalent impulse response is the convolution of its two stage impulse responses."
+      },
+      {
+        "target": "alignment_delays",
+        "text": "For a spline filter of length L, use floor((L-1)/2) samples as the alignment offset. For the two-stage design, use the sum of the two integer stage delays, (L-1)/2 for the equivalent filter. Each offset is expressed on the ECG sample grid."
+      }
+    ],
+    "behavior": {
+      "nan_handling": "The sampling frequency must be finite and positive.",
+      "empty_input": "Require a sampling frequency.",
+      "input_orientation": "The sampling frequency is scalar. Return each impulse response in causal tap order and the five alignment offsets in scale order.",
+      "insufficient_data": "Preparing the bank requires only the sampling frequency."
+    }
+  }
+}

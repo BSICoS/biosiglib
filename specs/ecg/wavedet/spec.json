@@ -52,7 +52,13 @@
         }
       }
     ],
-    "parameters": [],
+    "parameters": [
+      {
+        "id": "filter_bank",
+        "data_type": "wavelet_filter_bank",
+        "default": null
+      }
+    ],
     "outputs": [
       {
         "id": "r_wave_times",
@@ -74,7 +80,11 @@
       },
       {
         "target": "wavelet_scales",
-        "text": "Use five time-aligned, undecimated quadratic-spline wavelet detail signals at scales 2^1 through 2^5. Use the sampling-rate-adapted spline bank at 128, 200, 250, 360, 500 and 1000 Hz, and the WaveDet bank designed for the recording's sampling frequency for other rates such as 256 Hz. Compensate for the filter delays before locating any fiducial. In the designed bank, D is the sum of the two linear-phase FIR stage delays at each scale. Assign causal output k+D to ECG sample k and set the first and last D coefficients of each excerpt to zero."
+        "text": "Use five time-aligned, undecimated quadratic-spline wavelet detail signals at scales 2^1 through 2^5. Obtain the filters and their alignment delays from ecg.wavedetfilters. Compensate for the filter delays before locating any fiducial. In the designed bank, D is the sum of the two linear-phase FIR stage delays at each scale. Assign causal output k+D to ECG sample k and set the first and last D coefficients of each excerpt to zero."
+      },
+      {
+        "target": "filter_bank",
+        "text": "Use a bank prepared by ecg.wavedetfilters for the ECG sampling frequency, or prepare the same bank internally when omitted. Reject a supplied bank for another sampling frequency. The same bank can be applied to different recordings at that frequency. Preparing it outside the call must give the same fiducial times as internal preparation."
       },
       {
         "target": "wavelet_reuse",

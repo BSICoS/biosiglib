@@ -19,7 +19,7 @@ Supply the beat list as the third input. Run the detector first and pass its `qr
 
 The delineator identifies Q, R, S and R′ and the boundaries of the QRS complex from its wavelet slopes. It then searches for T after the complex and P before it. The timing of neighboring beats helps set the search windows and the local wavelet amplitude thresholds. Biphasic P and T waves can have a second reported peak.
 
-If you retained the wavelets during detection, pass them with the same ECG and sampling frequency to reuse the transform. Both paths give the same fiducial times.
+If you retained the wavelets during detection, pass them with the same ECG and sampling frequency to reuse the transform. With marks from another detector, the delineator computes the transform itself. It can prepare its filters internally or use a bank you have already prepared for this sampling frequency. All three paths give the same fiducials for the same ECG, marks and refinement setting. [WaveDet filter bank](ecg.wavedetfilters.md)
 
 ## Interpretation and limitations
 

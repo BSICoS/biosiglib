@@ -197,7 +197,8 @@
         "real_vector_or_matrix",
         "integer_scalar",
         "boolean",
-        "string"
+        "string",
+        "wavelet_filter_bank"
       ]
     },
     "shape": {
