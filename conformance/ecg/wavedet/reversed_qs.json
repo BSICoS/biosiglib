@@ -35,7 +35,7 @@
   "nan_equal": true,
   "oracle": {
     "type": "biosigmat",
-    "description": "The supplied single-lead WaveDet MATLAB reference produced the expected times. Its automatic path and the separate detection and delineation stages agreed sample for sample.",
+    "description": "The principal QRS mark is present in all three beats. The first two beats have QS morphology and a missing R time.",
     "reference_ids": [
       "martinez_wavelet_ecg_2004"
     ]

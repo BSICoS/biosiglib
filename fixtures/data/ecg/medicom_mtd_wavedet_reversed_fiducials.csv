@@ -1,4 +1,4 @@
 r_wave_times,qrs_times,p_wave_onset_times,p_wave_times,p_prime_wave_times,p_wave_offset_times,qrs_onset_times,q_wave_times,s_wave_times,r_prime_wave_times,qrs_offset_times,t_wave_onset_times,t_wave_times,t_prime_wave_times,t_wave_offset_times
 NaN,0.6875,0.5078125,0.5625,NaN,0.6015625,0.65625,NaN,0.6875,NaN,0.7109375,0.7890625,0.859375,NaN,0.9609375
-NaN,1.3828125,NaN,NaN,NaN,NaN,1.328125,NaN,1.3828125,NaN,1.3984375,1.484375,1.5703125,NaN,1.6640625
-2.0390625,2.0703125,1.84375,1.9296875,NaN,1.9765625,2.015625,NaN,2.0703125,NaN,2.0859375,2.1796875,2.2578125,NaN,2.3515625
+NaN,1.375,NaN,NaN,NaN,NaN,1.328125,NaN,1.375,NaN,1.3984375,1.4765625,1.5703125,NaN,1.6640625
+2.0390625,2.0703125,NaN,NaN,NaN,NaN,1.9609375,2.0078125,2.0703125,NaN,2.0859375,2.1796875,2.2578125,NaN,2.3515625

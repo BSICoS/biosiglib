@@ -7,10 +7,10 @@
   "informative": {
     "title": "Respiration-related HRV decomposition by orthogonal subspace projection",
     "summary": "Separates a uniformly sampled HRV modulating signal into a component linearly related to respiration and an orthogonal residual.",
-    "description": "The canonical contract preserves the mature Biosigmat OSP workflow: it estimates a dominant respiratory frequency from a supplied spectrum, uses approximately two respiratory cycles to set an adaptive delayed-respiration model order, and projects the aligned HRV modulation onto that subspace.",
+    "description": "The method estimates a dominant respiratory frequency from a supplied spectrum, uses approximately two respiratory cycles to set an adaptive delayed-respiration model order, and projects the aligned HRV modulation onto that subspace.",
     "notes": [
       "Orthogonal subspace projection supports separating linear respiratory influences from the remaining HRV dynamics; nonlinear respiratory influences may remain in the residual.",
-      "The peak-count-dependent dominant-frequency rule, the 90% occupied-power band, and the default 0.1 Hz floor are empirical heuristics inherited from Biosigmat. The cited OSP publications do not establish them as optimal or generally required.",
+      "The peak-count-dependent dominant-frequency rule, the 90% occupied-power band, and the default 0.1 Hz floor are empirical heuristics. The cited OSP publications do not establish them as optimal or generally required.",
       "The public delay output is retained for compatibility, although it is primarily the adaptive number of respiratory regressors and also fixes output alignment.",
       "The explicit Gram-matrix pseudoinverse threshold is a cross-language numerical compatibility rule, not a physiological tolerance."
     ],
@@ -146,7 +146,7 @@
       },
       {
         "target": "dominant_frequency",
-        "text": "Let the frequency selected by the peak-dependent rule be f_selected. Set dominant_frequency = max(f_selected, min_resp_frequency). The entire selection rule and the default 0.1 Hz floor are empirical Biosigmat heuristics and must not be replaced by a simpler global maximum or attributed to the cited OSP literature."
+        "text": "Let the frequency selected by the peak-dependent rule be f_selected. Set dominant_frequency = max(f_selected, min_resp_frequency). The entire selection rule and the default 0.1 Hz floor are empirical rules of this method and must not be replaced by a simpler global maximum or attributed to the cited OSP literature."
       },
       {
         "target": "delay",

@@ -166,7 +166,7 @@
       },
       {
         "target": "filter_bank",
-        "text": "Use a bank prepared by ecg.wavedetfilters for the ECG sampling frequency, or prepare the same bank internally when omitted. Reject a supplied bank for another sampling frequency. The same bank can be applied to different recordings at that frequency. Preparing it outside the call must give the same fiducial times as internal preparation."
+        "text": "Use a bank prepared by ecg.waveletbank for the ECG sampling frequency, or prepare the same bank internally when omitted. Reject a supplied bank for another sampling frequency. The same bank can be applied to different recordings at that frequency. Preparing it outside the call must give the same fiducial times as internal preparation."
       },
       {
         "target": "wavelet_reuse",
@@ -204,7 +204,7 @@
     "behavior": {
       "nan_handling": "Require finite ECG samples. A missing external mark gives NaN in every output at that position. For a finite QRS mark, each unidentifiable wave or boundary is NaN and other available fiducials remain.",
       "empty_input": "Reject an empty ECG. An empty beat_times vector yields empty vectors for every output. All-missing external marks yield equally long all-NaN vectors.",
-      "input_orientation": "Accept row or column vectors for ECG and external marks. Return one vector per fiducial in beat order, as MATLAB column vectors or Python one-dimensional arrays.",
+      "input_orientation": "Accept row or column vectors for ECG and external marks. Return one vector per fiducial in beat order.",
       "insufficient_data": "Use the same ECG support requirement as ecg.wavedet. For an external mark too close to the recording edge for complete wavelet context, retain the QRS mark used and return NaN for the other fiducials. A single finite mark can be delineated using the first- and last-beat rules."
     }
   }

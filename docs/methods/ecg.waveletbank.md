@@ -1,9 +1,9 @@
 ---
-spec_id: ecg.wavedetfilters
-title: WaveDet filter bank
+spec_id: ecg.waveletbank
+title: ECG wavelet bank
 ---
 
-# WaveDet filter bank
+# ECG wavelet bank
 
 ## What it does
 
@@ -17,7 +17,7 @@ For a single ECG, call the detector or delineator directly. For several recordin
 
 ## How it works
 
-The five filters measure slopes at progressively coarser time scales. The bank contains their FIR impulse responses and alignment delays. A change in the ECG sampling frequency requires a bank prepared at the new frequency.
+The five filters measure slopes at progressively coarser time scales. The bank contains their FIR impulse responses and alignment delays. The five reference filters are defined at 250 Hz. At other rates their impulse responses are resampled with antialiasing, preserving their center and low-frequency slope. The ECG itself stays on its original sample grid.
 
 ## Interpretation and limitations
 

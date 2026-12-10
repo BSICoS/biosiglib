@@ -1,11 +1,11 @@
 {
   "$schema": "../../../schemas/algorithm-spec.schema.json",
   "metadata": {
-    "id": "ecg.wavedetfilters",
+    "id": "ecg.waveletbank",
     "module": "ecg"
   },
   "informative": {
-    "title": "WaveDet filter bank",
+    "title": "ECG wavelet bank",
     "summary": "Prepares the five wavelet filters and their sample alignment delays for use across ECG recordings at one sampling frequency.",
     "keywords": [
       "ECG",
@@ -92,11 +92,23 @@
       },
       {
         "target": "frequency_adaptation",
-        "text": "Use the WaveDet sampling-rate-adapted spline bank at 128, 200, 250, 360, 500 and 1000 Hz. At other rates use the WaveDet design that fits the five 250 Hz reference magnitude responses in physical frequency using a differentiating FIR and a symmetric magnitude correction. For this bank each equivalent impulse response is the convolution of its two stage impulse responses."
+        "text": "At 250 Hz return the five reference filters unchanged. For each other sampling frequency fs, resample each reference impulse response independently, with zero extension. First resample from 250 to 500 Hz to put the half-sample reference center exactly on a sample. Then resample from 500 Hz to fs with the two centers coincident. Keep the ECG on its original sample grid."
+      },
+      {
+        "target": "antialiasing",
+        "text": "For each reduced rational rate change p/q use a unity-DC low-pass FIR on the upsampled grid with normalized cutoff 1/max(p,q) relative to Nyquist, Kaiser beta 5, and order 20*max(p,q). Its taps are a centered windowed sinc, normalized to sum to p before downsampling. Compensate its integer delay; a unit rate change is the identity. For non-exact rate ratios use the first continued-fraction convergent within 1e-6 times the requested ratio."
+      },
+      {
+        "target": "filter_support",
+        "text": "For a reference scale with L taps the centered 500 Hz sequence spans lags -R to R inclusive, where R = L-1+20. For the second change p/q return lags -D to D inclusive, D = ceil(R*p/q + 10*max(1,p/q)), including zero-valued outer taps. Resample with sufficient zero padding so neither tail is truncated."
+      },
+      {
+        "target": "gain",
+        "text": "For the resampled response b enforce antisymmetry by taking (b[k]-b[-k])/2 at each centered lag k. Scale the response so its first moment sum(k*b[k]) equals fs/250 times the first moment of the 250 Hz reference, measured about its half-sample center. This preserves the differentiator slope in physical frequency."
       },
       {
         "target": "alignment_delays",
-        "text": "For a spline filter of length L, use floor((L-1)/2) samples as the alignment offset. For the two-stage design, use the sum of the two integer stage delays, (L-1)/2 for the equivalent filter. Each offset is expressed on the ECG sample grid."
+        "text": "Return floor((L-1)/2) in samples for a causal filter of returned length L. For an adapted odd-length filter this is exactly the index of the center, counting from zero. At 250 Hz retain the reference offsets 0, 2, 6, 14 and 30."
       }
     ],
     "behavior": {

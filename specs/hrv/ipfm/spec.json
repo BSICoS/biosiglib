@@ -10,8 +10,8 @@
     "description": "The canonical contract reconstructs cumulative beat count with an edge-stabilized high-order B-spline, differentiates it to obtain instantaneous heart rate, and optionally applies the time-varying-threshold IPFM correction. It covers sampled numerical outputs only; language-specific unevaluated spline objects are outside shared conformance.",
     "notes": [
       "The default order-14 spline is supported by the Mateo-Laguna heart-timing literature.",
-      "The 10 virtual events per side and the use of up to 8 boundary intervals are empirical stabilization constants inherited from Biosigmat, not physiological or clinically validated parameters.",
-      "The 0.03 Hz TVIPFM separation is literature-backed, while the exact fourth-order Butterworth realization and forward-backward edge convention are fixed numerical compatibility choices inherited from Biosigmat.",
+      "The 10 virtual events per side and the use of up to 8 boundary intervals are empirical stabilization constants without physiological or clinical validation.",
+      "The 0.03 Hz TVIPFM separation is literature-backed, while the exact fourth-order Butterworth realization and forward-backward edge convention are numerical choices defined by this specification.",
       "Implementations must not expose the virtual-event count, boundary-median width, trend cutoff, filter order, filter family, or forward-backward padding length as canonical public parameters."
     ],
     "keywords": [
@@ -42,7 +42,7 @@
       {
         "id": "bailon_tvipfm_2011",
         "relation": "validation",
-        "note": "Validates the TVIPFM correction during exercise stress testing; it does not prescribe Biosigmat's exact fourth-order Butterworth and forward-backward realization."
+        "note": "Validates the TVIPFM correction during exercise stress testing; the specified fourth-order Butterworth and forward-backward realization is an additional numerical choice."
       },
       {
         "id": "sornmo_bailon_laguna_hrv_review_2024",

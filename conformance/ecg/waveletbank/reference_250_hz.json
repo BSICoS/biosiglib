@@ -1,7 +1,7 @@
 {
   "$schema": "../../../schemas/conformance-case.schema.json",
-  "id": "ecg.wavedetfilters.reference_250_hz",
-  "specification_id": "ecg.wavedetfilters",
+  "id": "ecg.waveletbank.reference_250_hz",
+  "specification_id": "ecg.waveletbank",
   "description": "Check all five causal FIR impulse responses and their integer ECG alignment offsets at the reference sampling frequency.",
   "inputs": [
     {

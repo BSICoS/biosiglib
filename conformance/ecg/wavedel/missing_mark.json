@@ -132,7 +132,7 @@
   "nan_equal": true,
   "oracle": {
     "type": "biosigmat",
-    "description": "The single-lead WaveDet MATLAB reference used centered FIR convolution and delineated each finite group separately on the whole ECG. NaN rows restore the supplied positions. Treating the first and third beats as adjacent moves the first T onset from 0.7265625 to 1.26953125 s.",
+    "description": "Each contiguous group of finite marks is delineated separately on the full ECG. Missing rows are restored at their original positions. Joining the first and third beats would move the first T onset from 0.7109375 to 1.26953125 s.",
     "reference_ids": [
       "martinez_wavelet_ecg_2004"
     ]

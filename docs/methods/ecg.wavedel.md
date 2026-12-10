@@ -19,7 +19,7 @@ Supply the beat list as the third input. Run the detector first and pass its `qr
 
 The delineator identifies Q, R, S and R′ and the boundaries of the QRS complex from its wavelet slopes. It then searches for T after the complex and P before it. The timing of neighboring beats helps set the search windows and the local wavelet amplitude thresholds. Biphasic P and T waves can have a second reported peak.
 
-If you retained the wavelets during detection, pass them with the same ECG and sampling frequency to reuse the transform. With marks from another detector, the delineator computes the transform itself. It can prepare its filters internally or use a bank you have already prepared for this sampling frequency. All three paths give the same fiducials for the same ECG, marks and refinement setting. [WaveDet filter bank](ecg.wavedetfilters.md)
+If you retained the wavelets during detection, pass them with the same ECG and sampling frequency to reuse the transform. With marks from another detector, the delineator computes the transform itself. It can prepare its filters internally or use a bank you have already prepared for this sampling frequency. All three paths give the same fiducials for the same ECG, marks and refinement setting. [ECG wavelet bank](ecg.waveletbank.md)
 
 ## Interpretation and limitations
 
@@ -29,6 +29,6 @@ A QS complex can have a QRS mark and measurable QRS boundaries, P or T even when
 
 The ECG still supplies wavelet context on both sides of the missing mark. The preceding beat is treated as the last of its group and the following beat as the first of a new group. This prevents a two-beat interval from being used as one RR interval.
 
-For example, the first three QRS marks in the Medicom recording are 0.58984375, 1.3203125 and 2.02734375 s. With a `NaN` at the second mark, the T of the first beat starts at 0.7265625 s and peaks at 0.78515625 s. Simply deleting that mark would pair the first beat with the third and move the reported T onset to 1.26953125 s, close to the unmarked QRS.
+For example, the first three QRS marks in the Medicom recording are 0.58984375, 1.3203125 and 2.02734375 s. With a `NaN` at the second mark, the T of the first beat starts at 0.7109375 s and peaks at 0.78515625 s. Simply deleting that mark would pair the first beat with the third and move the reported T onset to 1.26953125 s, close to the unmarked QRS.
 
 <!-- BIOSIGLIB METHOD RESOURCES -->

@@ -29,9 +29,9 @@
     {
       "id": "qrs_times",
       "value": [
-        0,
-        1.3828125,
-        1.3828125,
+        0.0,
+        1.375,
+        1.375,
         2.9921875
       ],
       "absolute_tolerance": 0
@@ -60,8 +60,8 @@
       "id": "s_wave_times",
       "value": [
         "NaN",
-        1.3828125,
-        1.3828125,
+        1.375,
+        1.375,
         "NaN"
       ],
       "absolute_tolerance": 0
@@ -90,7 +90,7 @@
   "nan_equal": true,
   "oracle": {
     "type": "biosigmat",
-    "description": "The supplied single-lead WaveDet MATLAB reference delineated both sides of the second QS at default refinement and retained both boundary marks.",
+    "description": "With default refinement the two interior marks converge on the same QS deflection. Both input rows and both recording-edge marks are retained.",
     "reference_ids": [
       "martinez_wavelet_ecg_2004"
     ]

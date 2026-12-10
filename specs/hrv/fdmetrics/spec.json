@@ -7,7 +7,7 @@
   "informative": {
     "title": "Frequency-domain HRV metrics",
     "summary": "Integrates conventional LF and HF powers or respiration-separated OSP powers on an authoritative frequency grid.",
-    "description": "The shared contract preserves the two mature Biosigmat fdmetrics call forms while making band selection, warning aggregation, missing-data behavior, and the robust respiration-separated ratio reproducible across languages.",
+    "description": "Both call forms use the specified rules for band selection, warnings, missing data, and the robust respiration-separated ratio.",
     "notes": [
       "Conventional LF and HF labels describe frequency bands and do not by themselves identify unique autonomic mechanisms.",
       "Band edges are selected from the supplied frequency samples without interpolation, so coarse or irregular grids can materially affect the result.",

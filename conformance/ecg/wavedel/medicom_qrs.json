@@ -132,7 +132,7 @@
   "nan_equal": true,
   "oracle": {
     "type": "biosigmat",
-    "description": "The single-lead WaveDet MATLAB reference delineated its 137 QRS marks on the full ECG using centered FIR convolution at each scale.",
+    "description": "The expected fiducials follow from delineating the 137 supplied QRS marks on the full recording with the resampled wavelet bank.",
     "reference_ids": [
       "martinez_wavelet_ecg_2004"
     ]

@@ -80,11 +80,11 @@
       },
       {
         "target": "wavelet_scales",
-        "text": "Use five time-aligned, undecimated quadratic-spline wavelet detail signals at scales 2^1 through 2^5. Obtain the filters and their alignment delays from ecg.wavedetfilters. Compensate for the filter delays before locating any fiducial. In the designed bank, D is the sum of the two linear-phase FIR stage delays at each scale. Assign causal output k+D to ECG sample k and set the first and last D coefficients of each excerpt to zero."
+        "text": "Use five time-aligned, undecimated quadratic-spline wavelet detail signals at scales 2^1 through 2^5. Obtain the filters and their alignment delays from ecg.waveletbank. Compensate for the filter delays before locating any fiducial. Assign causal output k+D to ECG sample k using the alignment offset D for the scale. For a resampled bank set the first and last D coefficients of each excerpt to zero. At 250 Hz retain the common fully supported reference excerpt, starting L5-1 samples after its first ECG sample and ending D5 samples before its last (L5 and D5 denote the coarsest scale length and delay)."
       },
       {
         "target": "filter_bank",
-        "text": "Use a bank prepared by ecg.wavedetfilters for the ECG sampling frequency, or prepare the same bank internally when omitted. Reject a supplied bank for another sampling frequency. The same bank can be applied to different recordings at that frequency. Preparing it outside the call must give the same fiducial times as internal preparation."
+        "text": "Use a bank prepared by ecg.waveletbank for the ECG sampling frequency, or prepare the same bank internally when omitted. Reject a supplied bank for another sampling frequency. The same bank can be applied to different recordings at that frequency. Preparing it outside the call must give the same fiducial times as internal preparation."
       },
       {
         "target": "wavelet_reuse",
@@ -110,7 +110,7 @@
     "behavior": {
       "nan_handling": "The ECG must be finite. A missing morphological R gives NaN only in r_wave_times for that beat.",
       "empty_input": "Reject an empty ECG. If no QRS is detected, both outputs are empty vectors.",
-      "input_orientation": "Accept either orientation of a single-lead vector. MATLAB returns column vectors and Python returns one-dimensional arrays.",
+      "input_orientation": "Accept either orientation of a single-lead vector. Return one vector of times for each output.",
       "insufficient_data": "The supported ECG must be long enough to evaluate the five-scale wavelet bank. On a supported record, exclude edge candidates lacking the required context and return empty vectors when no candidate remains."
     }
   }

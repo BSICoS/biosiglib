@@ -34,7 +34,7 @@
     "sampling_frequency": "Sampling frequency of the ECG in hertz.",
     "beat_times": "Required beat marks in seconds from the first ECG sample, supplied by WaveDet or another detector. A NaN separates groups of neighboring beats.",
     "refine_qrs": "Realign external marks to the main QRS wavelet deflection when a suitable crossing is found.",
-    "filter_bank": "Optional bank from ecg.wavedetfilters at the ECG sampling frequency. Omit it for internal preparation.",
+    "filter_bank": "Optional bank from ecg.waveletbank at the ECG sampling frequency. Omit it for internal preparation.",
     "r_wave_times": "Time of the morphological R. A QS complex can retain a valid QRS mark with a missing R.",
     "qrs_times": "QRS reference time actually used for each beat, including any external-mark refinement.",
     "p_wave_onset_times": "Onset of the P wave.",
@@ -54,11 +54,11 @@
   "ecg.wavedet": {
     "ecg": "Uniformly sampled, finite single-lead ECG.",
     "sampling_frequency": "Sampling frequency of the ECG in hertz.",
-    "filter_bank": "Optional bank from ecg.wavedetfilters at the ECG sampling frequency. Omit it for internal preparation.",
+    "filter_bank": "Optional bank from ecg.waveletbank at the ECG sampling frequency. Omit it for internal preparation.",
     "r_wave_times": "Morphological R-wave time for each detected beat, with NaN for an unidentified R.",
     "qrs_times": "Time of the principal QRS deflection for each detected beat. Pass these marks to the delineator."
   },
-  "ecg.wavedetfilters": {
+  "ecg.waveletbank": {
     "sampling_frequency": "ECG sampling frequency for which to prepare the filters.",
     "bank_sampling_frequency": "Sampling frequency associated with the returned bank.",
     "scale_1_coefficients": "Causal FIR impulse response at wavelet scale 1.",

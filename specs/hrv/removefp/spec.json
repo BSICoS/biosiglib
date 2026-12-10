@@ -11,7 +11,7 @@
     "notes": [
       "Input event times must already be strictly increasing; implementations must not sort them implicitly.",
       "The recommended HRV preprocessing sequence applies false-positive removal before missing-event gap filling.",
-      "The median-filter settings and the 0.7 multiplier are empirical algorithm constants inherited from Biosigmat, not clinically validated thresholds.",
+      "The median-filter settings and the 0.7 multiplier are empirical algorithm constants without clinical threshold validation.",
       "Timestamp-only processing cannot always distinguish a false detection from a nearby true event; the contract preserves the deterministic historical selection rule."
     ],
     "keywords": [
