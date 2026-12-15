@@ -186,7 +186,15 @@
       },
       {
         "target": "qrs_morphology",
-        "text": "Use the same five aligned wavelet scales as ecg.wavedet. Examine the main signed slope pair around the QRS mark on scale 2, starting within 100 ms on either side. Track preceding and following deflections and their zero crossings to identify Q, R, S and R prime in their morphological order. Locate QRS onset and offset from the flanking scale-2 slopes of the first and last identified deflections. A finite QRS mark remains available when the R wave is absent."
+        "text": "Use the same five aligned wavelet scales as ecg.wavedet. Examine the main signed slope pair around the QRS mark on scale 2, starting within 100 ms on either side. Track preceding and following deflections and their zero crossings to identify Q, R, S and R prime in their morphological order. Locate QRS onset and offset from the flanking scale-2 slopes of the first and last identified deflections. If a boundary search reaches filter padding, the distance already traversed on supported samples still counts when testing QRS duration limits. A finite QRS mark remains available when the R wave is absent."
+      },
+      {
+        "target": "peak_support",
+        "text": "Delineate eligible first, last and isolated marks using the same evidence as interior marks. For P, QRS and T peaks, including secondary peaks and external-mark refinement, each slope and the neighbors that establish a local extremum must have full filter support on its own scale. For a zero crossing, require two adjacent supported samples in search order. A genuine zero within support may qualify. Apply the same rule on any fallback scale. Only supported search-window endpoints may supply a slope where the wave-specific rule allows an endpoint. Keep the original amplitude reference for each window. If refinement lacks a supported slope pair or crossing, keep the supplied QRS mark. Report NaN for an unidentifiable peak and retain other fiducials that can be determined from supported evidence."
+      },
+      {
+        "target": "wave_boundaries",
+        "text": "For P, QRS and T boundaries, search away from the outer wavelet slope peak: backward for onset and forward for offset. Beyond the peak, take the first sample whose magnitude is strictly below the peak magnitude divided by the boundary factor, or the first interior local minimum of the magnitude, whichever is nearer the peak. Return the minimum's own sample when it wins. A flat minimum must have higher neighbors on both sides. Use its middle sample, taking the first middle sample in search order on an even plateau. Only samples with full filter support on that scale may contribute, including the neighbors used to establish a minimum. An unsupported slope peak gives a missing boundary. If neither criterion is met, return the far end of a fully supported search window, or NaN if the window extends into filter padding. Retain the other identifiable fiducials of the beat."
       },
       {
         "target": "t_wave",
@@ -205,7 +213,7 @@
       "nan_handling": "Require finite ECG samples. A missing external mark gives NaN in every output at that position. For a finite QRS mark, each unidentifiable wave or boundary is NaN and other available fiducials remain.",
       "empty_input": "Reject an empty ECG. An empty beat_times vector yields empty vectors for every output. All-missing external marks yield equally long all-NaN vectors.",
       "input_orientation": "Accept row or column vectors for ECG and external marks. Return one vector per fiducial in beat order.",
-      "insufficient_data": "Use the same ECG support requirement as ecg.wavedet. For an external mark too close to the recording edge for complete wavelet context, retain the QRS mark used and return NaN for the other fiducials. A single finite mark can be delineated using the first- and last-beat rules."
+      "insufficient_data": "Use the same ECG support requirement as ecg.wavedet. For an external mark excluded by the beat-context window at a recording edge, retain the QRS mark used and return NaN for the other fiducials. A single finite mark can be delineated using the first- and last-beat rules."
     }
   }
 }
