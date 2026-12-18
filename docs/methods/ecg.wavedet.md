@@ -13,6 +13,8 @@ WaveDet locates QRS complexes in a single ECG lead. It reports the time of the R
 
 Use `r_wave_times` when you need the timing of the morphological R. To delineate P, QRS and T waves, pass `qrs_times` to the delineator. It preserves a reference for beats whose R cannot be identified. [WaveDet delineation](ecg.wavedel.md)
 
+Adjust individual [wavelet settings](ecg.waveletparams.md) through the params argument. Use the same QRS settings in both calls when comparing R times.
+
 <!-- BIOSIGLIB METHOD INTERFACE -->
 
 ## How it works

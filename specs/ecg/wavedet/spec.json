@@ -57,6 +57,11 @@
         "id": "filter_bank",
         "data_type": "wavelet_filter_bank",
         "default": null
+      },
+      {
+        "id": "params",
+        "data_type": "wavelet_parameters",
+        "default": null
       }
     ],
     "outputs": [
@@ -74,6 +79,10 @@
       }
     ],
     "definitions": [
+      {
+        "target": "params",
+        "text": "Resolve optional settings with ecg.waveletparams. Numerical settings below describe defaults. Supplied settings replace their corresponding defaults. Use detection and searchback to locate QRS references and qrs to identify the morphological R. Validate all supplied groups, including those unused by this operation."
+      },
       {
         "target": "time_grid",
         "text": "Use a uniformly sampled single lead. Times are seconds relative to the first ECG sample. For zero-based sample k, return k/fs. All reported times are on the input sample grid."

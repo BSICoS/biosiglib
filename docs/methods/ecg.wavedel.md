@@ -13,6 +13,8 @@ WaveDet locates the peaks and boundaries of P, QRS and T in one ECG lead. Each f
 
 Supply the beat list as the third input. Run the detector first and pass its `qrs_times` so that a QS complex can still be delineated. R-wave times from another detector can also serve as starting marks. By default, the delineator realigns external marks to the local wavelet deflection. Set `refine_qrs` to false to keep the supplied sample positions. The returned `qrs_times` records which marks were used. [WaveDet beat detection and worked example](ecg.wavedet.md)
 
+Adjust individual [wavelet settings](ecg.waveletparams.md) through the params argument. Use the same QRS settings in both calls when comparing R times.
+
 <!-- BIOSIGLIB METHOD INTERFACE -->
 
 ## How it works

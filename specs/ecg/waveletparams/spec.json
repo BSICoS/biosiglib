@@ -1,0 +1,644 @@
+{
+  "$schema": "../../../schemas/algorithm-spec.schema.json",
+  "metadata": {
+    "id": "ecg.waveletparams",
+    "module": "ecg"
+  },
+  "informative": {
+    "title": "ECG wavelet settings",
+    "summary": "Return the effective detection and delineation settings, filling missing fields from the defaults.",
+    "keywords": [
+      "ECG",
+      "wavelet",
+      "QRS",
+      "parameters"
+    ]
+  },
+  "provenance": {
+    "references": [
+      {
+        "id": "martinez_wavelet_ecg_2004",
+        "relation": "original_method",
+        "note": "The groups follow the detection and delineation stages in Section II. The numerical defaults define the Biosiglib variant."
+      }
+    ]
+  },
+  "normative": {
+    "inputs": [],
+    "parameters": [
+      {
+        "id": "overrides",
+        "data_type": "wavelet_parameters",
+        "default": null
+      }
+    ],
+    "outputs": [
+      {
+        "id": "detection_link_half_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "detection_crossing_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "detection_thresholds",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "detection_redundancy_peak_ratio",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "detection_max_log_threshold",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "detection_log_margin",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "detection_isolation_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "detection_pair_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "detection_redundancy_window_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "detection_adjacent_peak_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "detection_refractory_period",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "detection_refractory_reduction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "detection_adaptation_threshold",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "detection_fast_rr_ratio",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "detection_fast_rr_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "searchback_thresholds",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "searchback_peak_ratio",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "searchback_log_margin",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "searchback_redundancy_window_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "searchback_min_previous_rr",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "searchback_rr_ratio",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "searchback_max_rr",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "searchback_min_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "searchback_final_gap_ratio",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "refinement_half_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "refinement_link_half_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "refinement_crossing_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_half_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_pre_peak_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_post_peak_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_pre_opposite_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_post_opposite_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_pre_crossing_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_post_crossing_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_pre_slope_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_post_slope_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_pre_notch_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_post_notch_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_second_pre_crossing_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_second_post_crossing_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_pre_delay",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_post_delay",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_pre_spacing",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_post_spacing",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_notch_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_pre_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_post_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_outer_pre_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_outer_post_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_onset_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_offset_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_q_onset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_r_onset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_r_offset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_s_offset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "qrs_max_onset_delay",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_qdelay",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_rdelay",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_offset_from_qrs",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_offset_from_rprime",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_offset_from_qrs_for_s",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "qrs_max_offset_from_s",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "p_detection_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "p_secondary_peak_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "p_window_lookback",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "p_margin_before_qrs",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "p_min_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "p_max_peak_separation",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "p_onset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "p_offset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "p_boundary_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_detection_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_secondary_peak_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_biphasic_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_isolated_rr",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_short_rr_limit",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_min_initial_rr",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_max_initial_rr",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_min_rr_ratio",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_max_rr_ratio",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_rr_smoothing_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_min_delay_after_qrs",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_min_delay_after_s",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_margin_before_next_qrs",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_margin_rr_fraction",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_window_end_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_min_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_max_peak_separation",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      },
+      {
+        "id": "t_onset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_offset_factor",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "1"
+      },
+      {
+        "id": "t_boundary_window",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "s"
+      }
+    ],
+    "definitions": [
+      {
+        "target": "settings",
+        "text": "Return a fresh configuration grouped by detection, searchback, refinement, qrs, p and t. The first component of each output ID, before the first underscore, is its group. The remainder is the field within that group. Accept any subset of these fields as grouped overrides. Start from the defaults on every call and reject unknown groups, unknown fields, invalid values and non-group entries. No recording state, coefficients, block layout or scale indices are settings."
+      },
+      {
+        "target": "units",
+        "text": "Time settings are seconds. Use finite real scalars except for the four positive RMS multipliers of each threshold vector, ordered by scale 1 through 4. Validate the complete result after filling defaults."
+      },
+      {
+        "target": "coupled_limits",
+        "text": "Require p.window_lookback minus p.margin_before_qrs to be at least p.min_window, t.min_initial_rr <= t.max_initial_rr and t.min_rr_ratio < t.max_rr_ratio. Actual beat context may shorten a search below its minimum and leave a wave missing."
+      },
+      {
+        "target": "detection_and_recovery",
+        "text": "For each pass multiply the same excerpt RMS values by that pass's thresholds. Link to the strongest same-sign maximum during initial detection. During recovery use searchback.peak_ratio to select between the strongest and the nearest. In both passes detection.redundancy_peak_ratio compares magnitude per sample of separation for competing opposite slopes. Search a gap if the previous RR exceeds min_previous_rr and the gap exceeds rr_ratio times the preceding median RR, or if the gap exceeds max_rr. The trailing gap uses final_gap_ratio. The two-sample floor for an initial search is independent of that ratio."
+      },
+      {
+        "target": "adaptation",
+        "text": "Start each recording at detection.refractory_period. With a nonzero refractory_reduction and a period above adaptation_threshold, repeatedly multiply the current period by refractory_reduction while the fraction of RR medians below fast_rr_ratio times the period exceeds fast_rr_fraction. Retain the adjusted period across excerpts of this recording only."
+      },
+      {
+        "target": "qrs_search",
+        "text": "Pre and post refer to the earlier and later side of the main deflection. From a slope search for a crossing, then from that crossing search for a supporting slope. The second crossing has its own search span. Reuse the slope search span on the same side. Check R prime offset independently against both the main mark and R prime."
+      },
+      {
+        "target": "wave_search",
+        "text": "Use the secondary peak fraction of each wave independently. For a boundary, search outward for a magnitude below the outer slope magnitude divided by its factor or an interior local minimum, whichever comes first. The initial RR limits are times. Relative RR limits are dimensionless. Give the latest eligible RR weight t.rr_smoothing_factor and the previous estimate the complementary weight. For a regular next interval and an estimate at most short_rr_limit, apply window_end_factor to short_rr_limit instead of the estimate."
+      },
+      {
+        "target": "detection",
+        "text": "Defaults for detection: link_half_window = 0.025 (positive), crossing_window = 0.125 (positive), thresholds = [0.5,0.5,0.5,1] (four positive values), redundancy_peak_ratio = 1.2 (greater than 1), max_log_threshold = 5+log(5) (finite), log_margin = 0.5 (nonnegative), isolation_window = 0.15 (positive), pair_window = 0.12 (positive), redundancy_window_factor = 1.5 (positive), adjacent_peak_window = 0.1 (positive), refractory_period = 0.275 (positive), refractory_reduction = 0 (in [0, 1)), adaptation_threshold = 0.25 (positive), fast_rr_ratio = 4/3 (positive), fast_rr_fraction = 0.6 (in [0, 1])."
+      },
+      {
+        "target": "searchback",
+        "text": "Defaults for searchback: thresholds = [0.25,0.25,0.25,0.25] (four positive values), peak_ratio = 1.2 (greater than 1), log_margin = 0.5 (nonnegative), redundancy_window_factor = 2 (positive), min_previous_rr = 0.3 (nonnegative), rr_ratio = 1.5 (positive), max_rr = 1.5 (positive), min_window = 0.1 (positive), final_gap_ratio = 2 (positive)."
+      },
+      {
+        "target": "refinement",
+        "text": "Defaults for refinement: half_window = 0.12 (positive), link_half_window = 0.025 (positive), crossing_window = 0.125 (positive)."
+      },
+      {
+        "target": "qrs",
+        "text": "Defaults for qrs: half_window = 0.1 (positive), pre_peak_window = 0.07 (positive), post_peak_window = 0.13 (positive), pre_opposite_window = 0.07 (positive), post_opposite_window = 0.1 (positive), pre_crossing_window = 0.08 (positive), post_crossing_window = 0.13 (positive), pre_slope_window = 0.08 (positive), post_slope_window = 0.08 (positive), pre_notch_window = 0.08 (positive), post_notch_window = 0.1 (positive), second_pre_crossing_window = 0.08 (positive), second_post_crossing_window = 0.13 (positive), max_pre_delay = 0.16 (positive), max_post_delay = 0.16 (positive), max_pre_spacing = 0.16 (positive), max_post_spacing = 0.16 (positive), notch_fraction = 0.2 (in [0, 1]), pre_fraction = 0.06 (in [0, 1]), post_fraction = 0.09 (in [0, 1]), outer_pre_fraction = 0.15 (in [0, 1]), outer_post_fraction = 0.18 (in [0, 1]), onset_window = 0.08 (positive), offset_window = 0.08 (positive), q_onset_factor = 15 (at least 1), r_onset_factor = 20 (at least 1), r_offset_factor = 14 (at least 1), s_offset_factor = 8 (at least 1), max_onset_delay = 0.12 (positive), max_qdelay = 0.05 (positive), max_rdelay = 0.08 (positive), max_offset_from_qrs = 0.12 (positive), max_offset_from_rprime = 0.12 (positive), max_offset_from_qrs_for_s = 0.27 (positive), max_offset_from_s = 0.15 (positive)."
+      },
+      {
+        "target": "p",
+        "text": "Defaults for p: detection_fraction = 0.02 (nonnegative), secondary_peak_fraction = 1/8 (in [0, 1]), window_lookback = 0.34 (positive), margin_before_qrs = 0.05 (nonnegative), min_window = 0.1 (positive), max_peak_separation = 0.11 (positive), onset_factor = 2 (at least 1), offset_factor = 1.1 (at least 1), boundary_window = 0.1 (positive)."
+      },
+      {
+        "target": "t",
+        "text": "Defaults for t: detection_fraction = 0.25 (nonnegative), secondary_peak_fraction = 1/8 (in [0, 1]), biphasic_factor = 2.5 (positive), isolated_rr = 1 (positive), short_rr_limit = 1 (positive), min_initial_rr = 0.5 (positive), max_initial_rr = 1.5 (positive), min_rr_ratio = 0.5 (positive), max_rr_ratio = 1.5 (positive), rr_smoothing_factor = 0.2 (in [0, 1]), min_delay_after_qrs = 0.1 (nonnegative), min_delay_after_s = 0.05 (nonnegative), margin_before_next_qrs = 0.24 (nonnegative), margin_rr_fraction = 0.4 (in [0, 1]), window_end_factor = 0.6 (positive), min_window = 0.1 (positive), max_peak_separation = 0.2 (positive), onset_factor = 4 (at least 1), offset_factor = 2.5 (at least 1), boundary_window = 0.12 (positive)."
+      }
+    ],
+    "behavior": {
+      "nan_handling": "Reject nonfinite settings.",
+      "empty_input": "No overrides or an empty mapping returns all defaults.",
+      "input_orientation": "Accept row and column vectors in increasing scale order.",
+      "insufficient_data": "No ECG or sampling frequency is required."
+    }
+  }
+}
