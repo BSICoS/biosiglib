@@ -108,7 +108,7 @@
       },
       {
         "target": "alignment_delays",
-        "text": "Return floor((L-1)/2) in samples for a causal filter of returned length L. For an adapted odd-length filter this is exactly the index of the center, counting from zero. At 250 Hz retain the reference offsets 0, 2, 6, 14 and 30."
+        "text": "Return floor((L-1)/2) in samples for a causal filter of returned length L. For an adapted odd-length filter this is exactly the index of the center, counting from zero. For a raw excerpt with inclusive endpoints S and E, a coefficient at sample k has full support when S + L - 1 - D <= k <= E - D, where D is the delay for length L. Apply the common excerpt limits in ecg.wavedet as well. At 250 Hz retain the reference offsets 0, 2, 6, 14 and 30."
       }
     ],
     "behavior": {

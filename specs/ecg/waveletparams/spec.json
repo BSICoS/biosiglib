@@ -587,7 +587,7 @@
       },
       {
         "target": "units",
-        "text": "Time settings are seconds. Use finite real scalars except for the four positive RMS multipliers of each threshold vector, ordered by scale 1 through 4. Validate the complete result after filling defaults."
+        "text": "Time settings are seconds. Convert delays and windows to samples using the rule for the corresponding operation in ecg.wavedet or ecg.wavedel. Compare durations directly in samples against unrounded time limits unless the operation specifies rounding. Use finite real scalars except for the four positive RMS multipliers of each threshold vector, ordered by scale 1 through 4. Validate the complete result after filling defaults."
       },
       {
         "target": "coupled_limits",
@@ -595,7 +595,7 @@
       },
       {
         "target": "detection_and_recovery",
-        "text": "For each pass multiply the same excerpt RMS values by that pass's thresholds. Link to the strongest same-sign maximum during initial detection. During recovery use searchback.peak_ratio to select between the strongest and the nearest. In both passes detection.redundancy_peak_ratio compares magnitude per sample of separation for competing opposite slopes. Search a gap if the previous RR exceeds min_previous_rr and the gap exceeds rr_ratio times the preceding median RR, or if the gap exceeds max_rr. The trailing gap uses final_gap_ratio. The two-sample floor for an initial search is independent of that ratio."
+        "text": "For each pass multiply the same excerpt RMS values by that pass's thresholds. Link to the strongest same-sign maximum during initial detection. During recovery use searchback.peak_ratio to select between the strongest and the nearest. In both passes detection.redundancy_peak_ratio compares magnitude per sample of separation for competing opposite slopes. Search a gap if the previous RR exceeds min_previous_rr and the gap exceeds rr_ratio times the preceding median RR, or if the gap exceeds max_rr. Apply final_gap_ratio to the most recent median RR for the trailing gap of each excerpt, with the single-candidate fallback defined in ecg.wavedet. The initial search uses the refractory period and a separate two-sample floor. The gap tests and candidate selection order are defined in ecg.wavedet."
       },
       {
         "target": "adaptation",

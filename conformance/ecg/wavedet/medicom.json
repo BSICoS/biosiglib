@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/conformance-case.schema.json",
   "id": "ecg.wavedet.medicom",
   "specification_id": "ecg.wavedet",
-  "description": "Detect all beats in the recorded lead, including three principal marks on R prime.",
+  "description": "Detect all 137 beats in the recorded lead. The principal QRS mark coincides with R in 133 beats and with R prime in four.",
   "inputs": [
     {
       "id": "ecg",

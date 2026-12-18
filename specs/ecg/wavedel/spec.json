@@ -186,12 +186,24 @@
         "text": "External marks may come from any detector. Require every finite time to fall in [0, (N-1)/fs] before rounding. Convert to the nearest sample with positive half ties upward. The finite input marks must be strictly increasing on the sample grid, including across missing positions. Reject infinities, out-of-range marks, reversals and duplicate input samples. Report all fiducial times on the original ECG grid in seconds from its first sample."
       },
       {
+        "target": "excerpt_assignment",
+        "text": "Use the raw and retained excerpts, rounding rules and sample coordinates of ecg.wavedet. For refinement, split each overlap at floor((U + F_next)/2), where U is the current last retained sample and F_next the next first retained sample. Assign marks through the midpoint to the earlier excerpt and later marks to the next. Keep recording coordinates at the physical ends and treat coefficients outside support as unavailable."
+      },
+      {
         "target": "refine_qrs",
-        "text": "For external marks, search 120 ms on either side at scale 3 for the strongest modulus maximum and the strongest opposite-sign maximum within 125 ms of it. Follow the same-sign maxima at scales 2 and 1 within 25 ms on either side, retaining the current position if no maximum of that sign is found at a finer scale. If the slopes remain ordered, take the first scale-1 zero crossing within 125 ms after the earlier slope and choose its sample closest to zero (earlier on a tie). If refinement fails, or refine_qrs is false, keep the input sample. qrs_times contains the mark actually used. Distinct input marks that refine to the same sample within a run retain separate output positions with the same fiducials."
+        "text": "When refinement is enabled, search round(0.120*fs) samples on either side of each supplied mark at scale 3 for the strongest modulus maximum and the strongest opposite-sign maximum within ceil(0.125*fs) samples of it. Follow the same-sign maxima at scales 2 and 1 within ceil(0.025*fs) samples on either side, retaining the current position if no maximum of that sign is found at a finer scale. If the slopes remain ordered, take the first scale-1 zero crossing from the earlier slope through ceil(0.125*fs) samples ahead and choose its sample closest to zero (earlier on a tie). If refinement fails, or refine_qrs is false, keep the input sample. qrs_times contains the mark actually used. Within each finite run, delineate distinct refined samples in chronological order. Map results back to the original rows, including a separate copy for each mark that refined to the same sample."
       },
       {
         "target": "missing_beat_times",
         "text": "Each NaN in beat_times splits the sequence. Delineate each maximal run of finite marks as if it were the entire supplied beat list on the same full ECG. Restart beat history and the first/last-beat rules for each run. RR estimates, search windows and thresholds that depend on neighboring beats must not use a mark across the break. Retain each missing position as NaN in every output. Wavelet support and time origin are those of the continuous recording."
+      },
+      {
+        "target": "delineation_context",
+        "text": "After optional refinement, assign each mark k to the first excerpt with sufficient context. With F, U and V as in ecg.wavedet, require k >= max(F + ceil(0.050*fs) - 1, V - ceil(fs)), k - F + 1 > 0.20*fs and U - k >= 0.45*fs. Process a mark only once within its finite run. A mark outside all such windows keeps its QRS time and has missing wave fiducials."
+      },
+      {
+        "target": "excerpt_transition",
+        "text": "Within a finite run, carry the preceding annotation across excerpts. On the last usable beat prefer T offset, the second T peak, the primary T peak, QRS offset and finally the QRS mark, in that order. If the next QRS onset precedes a previous T offset and its distance to its QRS mark is shorter than the interval from the primary T peak to that offset, discard the offset and use the latest T peak. For an overlap with a previous QRS offset, use its QRS mark as the limit when the new onset distance is shorter than the previous mark-to-offset interval. Discard the new onset if it still precedes the limit."
       },
       {
         "target": "qrs_morphology",
@@ -207,7 +219,7 @@
       },
       {
         "target": "t_wave",
-        "text": "Search after the QRS mark plus 100 ms, S plus 50 ms when available, and QRS offset when available, taking the latest limit. Initialize the RR estimate from the first two marks of the analysis excerpt. For a one-mark excerpt use the last available RR in the same run, or 1 s for an isolated mark. Replace an initial RR outside 0.5 to 1.5 s with 0.5 s. Update the estimate with 80% of its previous value and 20% of the preceding RR only when that RR is strictly between 0.5 and 1.5 times the estimate. Use a nominal upper limit of 0.6 times the estimate after the QRS, or 0.6 s for an estimate of at most 1 s and a next RR within those bounds. If there is a next beat, leave a margin of min(0.4*next_RR, 0.240 s) before its QRS. For the last of multiple beats, also cap the window at the preceding RR minus 240 ms after the QRS."
+        "text": "Start at the latest of the QRS mark plus round(0.100*fs) samples, S plus round(0.050*fs) samples when available and the sample immediately after QRS offset when available. Initialize the RR estimate from the first two marks of the analysis excerpt. For a one-mark excerpt use the last available RR in the same run, or 1 s for an isolated mark. Replace an initial RR outside 0.5 to 1.5 s with 0.5 s. Update the estimate with 80% of its previous value and 20% of the preceding RR only when that RR is strictly between 0.5 and 1.5 times the estimate. Use a nominal upper limit of 0.6 times the estimate after the QRS, or 0.6 s for an estimate of at most 1 s and a next RR within those bounds. If there is a next beat, leave a margin of min(0.4*next_RR, 0.240 s) before its QRS. For the last of multiple beats, also cap the window at the preceding RR minus 240 ms after the QRS. Round the nominal end delay and each margin separately to the nearest sample before applying the limits."
       },
       {
         "target": "t_wave_fiducials",
@@ -215,7 +227,7 @@
       },
       {
         "target": "p_wave",
-        "text": "Search from 340 to 50 ms before QRS onset, using 50 ms before the QRS mark as an onset estimate if needed. From the third beat of a run, keep the window after the preceding T offset, T peak, QRS offset or QRS mark, in that order of availability. Require a search window spanning at least 100 ms. Start at scale 4 and try scale 5 if needed. Require opposite-signed extrema separated by less than 110 ms and both greater in magnitude than 0.02 times the local wavelet amplitude reference. This reference is the preceding RR's wavelet RMS when available. A first beat without a preceding interval uses the absolute mean from the start of the usable wavelet excerpt to the mark. Locate the P peak and any second peak of a biphasic P at wavelet zero crossings and find the boundaries from the flanking slopes."
+        "text": "Use QRS onset as the anchor A when it precedes the mark, otherwise use the mark minus 0.050*fs samples. The nominal inclusive endpoints are round(A - round(0.340*fs) + 1) and round(A - round(0.050*fs) + 1), clipped to the excerpt. For the first processed beat in an excerpt, also start after the previous annotation if it falls in the excerpt. From the third beat of a run, keep the window after the preceding T offset, T peak, QRS offset or QRS mark, in that order of availability. Require a search window spanning at least 100 ms. Start at scale 4 and try scale 5 if needed. Require opposite-signed extrema separated by less than 110 ms and both greater in magnitude than 0.02 times the local wavelet amplitude reference. For an interval within this excerpt, use the RMS from the preceding mark through the current one. For the first processed mark in each excerpt, use the absolute mean from the start of its retained coefficients through that mark. Locate the P peak and any second peak of a biphasic P at wavelet zero crossings and find the boundaries from the flanking slopes."
       }
     ],
     "behavior": {
