@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../schemas/algorithm-spec.schema.json",
+  "metadata": {
+    "id": "ecg.waveletbank",
+    "module": "ecg"
+  },
+  "informative": {
+    "title": "ECG wavelet bank",
+    "summary": "Prepares the five wavelet filters and their sample alignment delays for use across ECG recordings at one sampling frequency.",
+    "keywords": [
+      "ECG",
+      "wavelet transform",
+      "filter bank"
+    ]
+  },
+  "provenance": {
+    "references": [
+      {
+        "id": "martinez_wavelet_ecg_2004",
+        "relation": "original_method",
+        "note": "Sections II-A and II-C describe the quadratic-spline wavelet and adaptation of the equivalent filters to the ECG sampling frequency."
+      }
+    ]
+  },
+  "normative": {
+    "inputs": [
+      {
+        "id": "sampling_frequency",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "Hz",
+        "allow_nan": false,
+        "allow_inf": false,
+        "constraints": {
+          "exclusive_minimum": 0
+        }
+      }
+    ],
+    "parameters": [],
+    "outputs": [
+      {
+        "id": "bank_sampling_frequency",
+        "data_type": "real_scalar",
+        "shape": "scalar",
+        "unit": "Hz"
+      },
+      {
+        "id": "scale_1_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_2_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_3_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_4_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "scale_5_coefficients",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "1"
+      },
+      {
+        "id": "alignment_delays",
+        "data_type": "real_vector",
+        "shape": "vector",
+        "unit": "samples"
+      }
+    ],
+    "definitions": [
+      {
+        "target": "filter_bank",
+        "text": "Return one reusable bank identified by the requested sampling frequency. The outputs describe its contents independently of their representation in a language. Each vector is the causal FIR impulse response of one scale in increasing lag order, from the finest scale (1) to the coarsest (5). The bank depends only on the sampling frequency and can be passed to ecg.wavedet and ecg.wavedel across different ECG recordings at that frequency."
+      },
+      {
+        "target": "reference_at_250_hz",
+        "text": "At 250 Hz use the low-pass prototype h = [1, 3, 3, 1]/8 and differentiator g = [2, -2]. At scale j, cascade h with tap spacings 1, 2, ..., 2^(j-2), followed by g with tap spacing 2^(j-1). At scale 1 use g alone. The scale lengths are 2, 6, 14, 30 and 62 taps."
+      },
+      {
+        "target": "frequency_adaptation",
+        "text": "At 250 Hz return the five reference filters unchanged. For each other sampling frequency fs, resample each reference impulse response independently, with zero extension. First resample from 250 to 500 Hz to put the half-sample reference center exactly on a sample. Then resample from 500 Hz to fs with the two centers coincident. Keep the ECG on its original sample grid."
+      },
+      {
+        "target": "antialiasing",
+        "text": "For each reduced rational rate change p/q use a unity-DC low-pass FIR on the upsampled grid with normalized cutoff 1/max(p,q) relative to Nyquist, Kaiser beta 5, and order 20*max(p,q). Its taps are a centered windowed sinc, normalized to sum to p before downsampling. Compensate its integer delay; a unit rate change is the identity. For non-exact rate ratios use the first continued-fraction convergent within 1e-6 times the requested ratio."
+      },
+      {
+        "target": "filter_support",
+        "text": "For a reference scale with L taps the centered 500 Hz sequence spans lags -R to R inclusive, where R = L-1+20. For the second change p/q return lags -D to D inclusive, D = ceil(R*p/q + 10*max(1,p/q)), including zero-valued outer taps. Resample with sufficient zero padding so neither tail is truncated."
+      },
+      {
+        "target": "gain",
+        "text": "For the resampled response b enforce antisymmetry by taking (b[k]-b[-k])/2 at each centered lag k. Scale the response so its first moment sum(k*b[k]) equals fs/250 times the first moment of the 250 Hz reference, measured about its half-sample center. This preserves the differentiator slope in physical frequency."
+      },
+      {
+        "target": "alignment_delays",
+        "text": "Return floor((L-1)/2) in samples for a causal filter of returned length L. For an adapted odd-length filter this is exactly the index of the center, counting from zero. For a raw excerpt with inclusive endpoints S and E, a coefficient at sample k has full support when S + L - 1 - D <= k <= E - D, where D is the delay for length L. Apply the common excerpt limits in ecg.wavedet as well. At 250 Hz retain the reference offsets 0, 2, 6, 14 and 30."
+      }
+    ],
+    "behavior": {
+      "nan_handling": "The sampling frequency must be finite and positive.",
+      "empty_input": "Require a sampling frequency.",
+      "input_orientation": "The sampling frequency is scalar. Return each impulse response in causal tap order and the five alignment offsets in scale order.",
+      "insufficient_data": "Preparing the bank requires only the sampling frequency."
+    }
+  }
+}

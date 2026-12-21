@@ -26,7 +26,7 @@
       {
         "id": "cajal_missing_data_hrv_2022",
         "relation": "preprocessing_guidance",
-        "note": "Documents the missing-data problem in HRV analysis and the original empirical gap-detection and correction factors; the canonical defaults include later Biosigmat refinements recorded by this contract."
+        "note": "Documents the missing-data problem in HRV analysis and the original empirical gap-detection and correction factors. The specification defines the defaults for both factors."
       }
     ]
   },

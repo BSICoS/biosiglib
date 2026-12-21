@@ -1,0 +1,105 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.refined_marks",
+  "specification_id": "ecg.wavedel",
+  "description": "Keep edge marks without supported refinement, and realign two distinct input samples to one QS while retaining both rows.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 128
+    },
+    {
+      "id": "beat_times",
+      "value": [
+        0.0,
+        0.0625,
+        1.3671875,
+        1.3984375,
+        2.9921875
+      ]
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "qrs_times",
+      "value": [
+        0.0,
+        0.0625,
+        1.375,
+        1.375,
+        2.9921875
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "r_wave_times",
+      "value": [
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_onset_times",
+      "value": [
+        "NaN",
+        "NaN",
+        1.328125,
+        1.328125,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "s_wave_times",
+      "value": [
+        "NaN",
+        "NaN",
+        1.375,
+        1.375,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_offset_times",
+      "value": [
+        "NaN",
+        "NaN",
+        1.40625,
+        1.40625,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_times",
+      "value": [
+        "NaN",
+        "NaN",
+        1.5703125,
+        1.5703125,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The near-edge mark at 0.0625 s lacks a supported scale-3 slope pair and retains its input time. The two interior marks converge on the same QS deflection.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

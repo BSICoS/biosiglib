@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedet.medicom",
+  "specification_id": "ecg.wavedet",
+  "description": "Detect all 137 beats in the recorded lead. The principal QRS mark coincides with R in 133 beats and with R prime in four.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.ecg_respiration",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 256
+    }
+  ],
+  "parameters": {},
+  "expected_outputs": [
+    {
+      "id": "r_wave_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "r_wave_times",
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_times",
+      "fixture_id": "ecg.medicom_mtd.wavedet_fiducials",
+      "file_role": "fiducial_table",
+      "column": "qrs_times",
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The expected times are the morphological R and principal QRS marks obtained using centered FIR convolution at each scale. Detection and subsequent delineation agree on these marks.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

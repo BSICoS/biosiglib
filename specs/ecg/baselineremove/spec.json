@@ -9,7 +9,7 @@
     "summary": "Estimates a slowly varying ECG baseline from local means around fiducial positions and subtracts its spline interpolation.",
     "description": "The method samples an isoelectric ECG level around supplied fiducial positions, interpolates those levels across the complete signal, and returns both the detrended ECG and estimated baseline.",
     "notes": [
-      "Using PR-segment fiducials and cubic-spline interpolation is literature-backed; offset, local-window, boundary, and fallback details are empirical Biosigmat compatibility choices.",
+      "Using PR-segment fiducials and cubic-spline interpolation is literature-backed; offset, local-window, boundary, and fallback details are empirical choices specified here.",
       "The canonical sample-position grid is one-based even when a public implementation exposes native zero-based indices."
     ],
     "keywords": [

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedet.partial_settings",
+  "specification_id": "ecg.wavedet",
+  "description": "A longer refractory period retains only the strongest final candidate in this excerpt.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 128
+    }
+  ],
+  "parameters": {
+    "params": {
+      "detection": {
+        "refractory_period": 0.8
+      }
+    }
+  },
+  "expected_outputs": [
+    {
+      "id": "qrs_times",
+      "value": [
+        2.0703125
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "r_wave_times",
+      "value": [
+        2.0390625
+      ],
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "Single-setting regression on the same reversed ECG used to check QS morphology.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

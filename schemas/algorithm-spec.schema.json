@@ -10,6 +10,12 @@
     "provenance",
     "normative"
   ],
+  "if": {
+    "properties": { "metadata": { "properties": { "id": { "const": "ecg.waveletparams" } } } }
+  },
+  "else": {
+    "properties": { "normative": { "properties": { "inputs": { "minItems": 1 } } } }
+  },
   "properties": {
     "$schema": {
       "type": "string",
@@ -128,7 +134,6 @@
       "properties": {
         "inputs": {
           "type": "array",
-          "minItems": 1,
           "items": {
             "$ref": "#/$defs/input"
           }
@@ -197,7 +202,9 @@
         "real_vector_or_matrix",
         "integer_scalar",
         "boolean",
-        "string"
+        "string",
+        "wavelet_filter_bank",
+        "wavelet_parameters"
       ]
     },
     "shape": {

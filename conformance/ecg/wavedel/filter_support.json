@@ -1,0 +1,118 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.filter_support",
+  "specification_id": "ecg.wavedel",
+  "description": "Delineate external marks at both recording edges using supported wavelet slopes and crossings on each scale.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.ecg_respiration",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 256
+    },
+    {
+      "id": "beat_times",
+      "value": [
+        0.390625,
+        1.3203125,
+        95.25,
+        96.0,
+        96.75
+      ]
+    }
+  ],
+  "parameters": {
+    "refine_qrs": false
+  },
+  "expected_outputs": [
+    {
+      "id": "qrs_times",
+      "value": [
+        0.390625,
+        1.3203125,
+        95.25,
+        96.0,
+        96.75
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_onset_times",
+      "value": [
+        "NaN",
+        "NaN",
+        94.953125,
+        "NaN",
+        96.515625
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_times",
+      "value": [
+        "NaN",
+        "NaN",
+        95.0,
+        "NaN",
+        96.5703125
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "p_wave_offset_times",
+      "value": [
+        "NaN",
+        "NaN",
+        95.14453125,
+        "NaN",
+        96.6015625
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_onset_times",
+      "value": [
+        0.70703125,
+        1.421875,
+        95.3515625,
+        96.44140625,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_times",
+      "value": [
+        0.78515625,
+        1.515625,
+        95.40234375,
+        96.4921875,
+        97.06640625
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_offset_times",
+      "value": [
+        0.9921875,
+        1.58984375,
+        95.4453125,
+        96.51171875,
+        97.1171875
+      ],
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "The first mark has no supported P slope pair. At the last mark the supported T peak and offset remain identifiable while the onset is missing. Both QRS anchors are retained.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}

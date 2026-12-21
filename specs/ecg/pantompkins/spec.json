@@ -7,7 +7,7 @@
   "informative": {
     "title": "Pan-Tompkins-style ECG R-wave detection",
     "summary": "Detects ordered R-wave occurrence times from a sampled ECG signal and exposes intermediate processing signals for plotting and debugging.",
-    "description": "This Pan-Tompkins-style detector is implemented in Biosigmat using bandpass filtering, derivative filtering, squaring, moving-window integration, peak detection, and peak refinement. The current implementation follows the Pan-Tompkins processing style but is not a byte-for-byte reproduction of the original paper.",
+    "description": "This Pan-Tompkins-style detector uses bandpass filtering, derivative filtering, squaring, moving-window integration, peak detection, and peak refinement. The original publication provides the processing sequence; this specification defines the numerical choices for each stage.",
     "notes": [
       "The primary detection target is the ECG R wave.",
       "Intermediate outputs are part of the public contract because they are used for plotting and debugging detections.",

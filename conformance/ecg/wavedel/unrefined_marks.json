@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../schemas/conformance-case.schema.json",
+  "id": "ecg.wavedel.unrefined_marks",
+  "specification_id": "ecg.wavedel",
+  "description": "Keep the same four input samples as QRS anchors when refinement is disabled.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "fixture_id": "ecg.medicom_mtd.wavedet_reversed_excerpt",
+      "file_role": "signal_table",
+      "column": "ecg"
+    },
+    {
+      "id": "sampling_frequency",
+      "value": 128
+    },
+    {
+      "id": "beat_times",
+      "value": [
+        0,
+        1.3671875,
+        1.3984375,
+        2.9921875
+      ]
+    }
+  ],
+  "parameters": {
+    "refine_qrs": false
+  },
+  "expected_outputs": [
+    {
+      "id": "qrs_times",
+      "value": [
+        0.0,
+        1.3671875,
+        1.3984375,
+        2.9921875
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "r_wave_times",
+      "value": [
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_onset_times",
+      "value": [
+        "NaN",
+        1.328125,
+        1.328125,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "s_wave_times",
+      "value": [
+        "NaN",
+        1.3671875,
+        1.3984375,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "qrs_offset_times",
+      "value": [
+        "NaN",
+        "NaN",
+        1.421875,
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    },
+    {
+      "id": "t_wave_times",
+      "value": [
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN"
+      ],
+      "absolute_tolerance": 0
+    }
+  ],
+  "nan_equal": true,
+  "oracle": {
+    "type": "biosigmat",
+    "description": "With refinement disabled the delineator uses the original sample positions for the same external beat list.",
+    "reference_ids": [
+      "martinez_wavelet_ecg_2004"
+    ]
+  }
+}
