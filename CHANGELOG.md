@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## Unreleased
 
+## v4.1.0 - 2026-12-21
+
 - Added the `ecg.wavedet` and `ecg.wavedel` contracts for wavelet-based ECG beat detection and P, QRS and T wave delineation, with shared cases on the Medicom ECG.
 
 - Added the `ecg.waveletbank` contract for reusable five-scale filter banks and `ecg.waveletparams` for shared defaults and per-field overrides. Specified how overlapping ECG excerpts are aligned and how beats are assigned to them.
